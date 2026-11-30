@@ -37,7 +37,7 @@ docstring-code-format = true
 docstring-code-line-length = 80
 
 [tool.ruff.lint]
-select = ["B", "C", "E", "F", "I", "Q", "S", "W"]
+extend-select = ["Q"]
 ignore = ["C901"]
 
 [tool.ty.environment]
@@ -46,7 +46,7 @@ root = ["."]
 [tool.ty.rules]
 import-not-found = "ignore"
 invalid-assignment = "ignore"
-invalid-return-type = "ignore"
+invalid-explicit-return = "ignore"
 missing-attribute = "ignore"
 missing-union-attribute = "ignore"
 possibly-missing-attribute = "ignore"

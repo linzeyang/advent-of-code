@@ -174,7 +174,7 @@ class Solution:
 
     def _find_dest_ranges(
         self, rang: tuple[int, int], mapping: list[tuple[int, int, int]]
-    ) -> list[tuple[int, int]]: ...  # TODO  # ty: ignore[empty-body]
+    ) -> list[tuple[int, int]]: ...  # TODO  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 
     def print_answers(self) -> None:
         """Print both answers"""

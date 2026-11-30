@@ -121,11 +121,9 @@ class Solution:
         if rule[1] == "A":
             return self._calc_conditions(pres + [rule[0]])
 
-        ...
+    def _opposite(self, pre: str) -> str: ...  # TODO  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 
-    def _opposite(self, pre: str) -> str: ...  # TODO  # ty: ignore[empty-body]
-
-    def _calc_conditions(self, pres: list) -> int: ...  # TODO  # ty: ignore[empty-body]
+    def _calc_conditions(self, pres: list) -> int: ...  # TODO  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 
     def print_answers(self) -> None:
         """Print both answers"""
