@@ -14,6 +14,7 @@ Every year from December 1st to December 25th, a new set of puzzles is released.
 
 **Note that from year 2025 and onwards, due to personal availability of the maker of Advent of Code, there would be only 12 days of puzzles released each year, from 1st of December to 12th of December.**
 
+- Puzzles of year 2026: https://adventofcode.com/2026
 - Puzzles of year 2025: https://adventofcode.com/2025
 - Puzzles of year 2024: https://adventofcode.com/2024
 - Puzzles of year 2023: https://adventofcode.com/2023
@@ -25,7 +26,7 @@ Every year from December 1st to December 25th, a new set of puzzles is released.
 
 ## About this repository
 
-This repository contains my solutions for Advent of Code (year 2019 to 2025 for the moment). Each year's puzzles are stored in a separate folder, named after the year. Within each year's folder, you will find the solutions for each day's puzzles.
+This repository contains my solutions for Advent of Code (year 2018 to 2026 for the moment). Each year's puzzles are stored in a separate folder, named after the year. Within each year's folder, you will find the solutions for each day's puzzles.
 
 The solutions are currently implemented in Python. Each file contains the solution for a specific day's puzzle, with the filename corresponding to the day (e.g., `day_01.py` for Day 1).
 
