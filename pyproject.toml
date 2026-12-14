@@ -37,7 +37,7 @@ docstring-code-format = true
 docstring-code-line-length = 80
 
 [tool.ruff.lint]
-extend-select = ["Q"]
+extend-select = ["C", "E", "Q", "S"]
 ignore = ["C901"]
 
 [tool.ty.environment]
