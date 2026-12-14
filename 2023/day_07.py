@@ -13,7 +13,7 @@ class Solution:
 
     INPUT_FILE_PATH: Path = Path(__file__).parent / "data" / "07.txt"
 
-    def part_one(self) -> int:  # noqa: C901
+    def part_one(self) -> int:
         """part one answer"""
 
         five_of_a_kind: list[str] = []
@@ -112,7 +112,7 @@ class Solution:
 
         return answer
 
-    def part_two(self) -> int:  # noqa: C901
+    def part_two(self) -> int:
         """part two answer"""
 
         five_of_a_kind: list[str] = []
@@ -125,12 +125,12 @@ class Solution:
 
         hand_val_mapping: dict[str, int] = {}
 
-        def classify(hand: str) -> None:  # noqa: C901
+        def classify(hand: str) -> None:
             cou = Counter(hand)
 
             freq = sorted(cou.values(), reverse=True)
 
-            num_j = cou["J"] if "J" in cou else 0
+            num_j = cou.get("J", 0)
 
             if num_j == 5 or num_j == 4:
                 five_of_a_kind.append(hand)

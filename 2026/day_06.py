@@ -121,7 +121,8 @@ class Solution:
         real_u: tuple[int, int] = (w_b[0] - w_a[0], w_b[1] - w_a[1])
         real_v: tuple[int, int] = (w_c[0] - w_a[0], w_c[1] - w_a[1])
 
-        # express light 2026's displacement from light 1 as a combination of grid_u and grid_v
+        # express light 2026's displacement from light 1 as a combination of
+        # grid_u and grid_v
         delta: tuple[int, int] = (
             coords[2026][0] - p_a[0],
             coords[2026][1] - p_a[1],

@@ -89,8 +89,7 @@ class Solution:
 
             for a, b in intervals[1:]:
                 if a <= end:
-                    if b > end:
-                        end = b
+                    end = max(end, b)
                 else:
                     out.append((start, end))
                     start, end = a, b

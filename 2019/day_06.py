@@ -14,7 +14,7 @@ DATA_PATH: Path = Path(__file__).parent / "data"
 class Node:
     def __init__(self, tag: str) -> None:
         self.tag = tag
-        self.children: list["Node"] = []
+        self.children: list[Node] = []
 
     def __repr__(self) -> str:
         return f"Node: {self.tag}"

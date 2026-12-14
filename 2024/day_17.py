@@ -32,7 +32,7 @@ class Solution:
                 elif line.startswith("Program"):
                     self.programs = line.split(" ")[1].split(",")
 
-    def part1(self) -> str:  # noqa: C901
+    def part1(self) -> str:
         """part1"""
 
         out: list[str] = []

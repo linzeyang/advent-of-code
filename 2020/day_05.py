@@ -35,8 +35,7 @@ class Solution:
 
             seat_id = row * 8 + column
 
-            if seat_id > out:
-                out = seat_id
+            out = max(out, seat_id)
 
         return out
 

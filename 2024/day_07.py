@@ -89,9 +89,10 @@ class Solution:
                     return True
 
         # Try reverse multiplication: if target is divisible by last_number
-        if target % last_number == 0:
-            if self._validate_2(target=target // last_number, numbers=numbers[:-1]):
-                return True
+        if target % last_number == 0 and self._validate_2(
+            target=target // last_number, numbers=numbers[:-1]
+        ):
+            return True
 
         # Try reverse addition: subtract last_number from target
         if target > last_number:  # Ensure we don't go negative

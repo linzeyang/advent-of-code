@@ -66,8 +66,7 @@ class Solution:
                             break
                     score *= sub
 
-                if score > answer:
-                    answer = score
+                answer = max(answer, score)
 
         return answer
 

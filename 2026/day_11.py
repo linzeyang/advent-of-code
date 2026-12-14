@@ -32,8 +32,8 @@ class Solution:
         acc: int = 2026
 
         for ins in self.instructions:
-            if len(ins) == 1 or len(ins) == 2 and eval(ins[1]):
-                acc: int = eval(ins[0])
+            if len(ins) == 1 or len(ins) == 2 and eval(ins[1]):  # noqa: S307
+                acc: int = eval(ins[0])  # noqa: S307
 
         return acc
 

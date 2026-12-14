@@ -6,7 +6,7 @@ Day 11: Plutonian Pebbles
 https://adventofcode.com/2024/day/11
 """
 
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 DATA_PATH = Path(__file__).parent / "data"
@@ -22,7 +22,7 @@ class Solution:
     # NO need to maintain the actual sequence of stones - we just need to count
     # how many stones each initial stone becomes after a given number of blinks.
 
-    @lru_cache(maxsize=None)  # noqa: B019
+    @cache  # noqa: B019
     def _count_stones_after_blinks(self, stone: int, blinks: int) -> int:
         """
         Count how many stones a single stone becomes after a given number of blinks.

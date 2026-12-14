@@ -15,7 +15,7 @@ class Brick:
     def __hash__(self) -> int:
         return hash((self.start, self.end))
 
-    def __eq__(self, __value) -> bool:
+    def __eq__(self, __value, /) -> bool:
         return self.start == __value.start and self.end == __value.end
 
 
@@ -206,15 +206,12 @@ class Solution:
         return answer
 
     def _intersect(self, brick: Brick, raw_brick: tuple) -> bool:
-        if (
+        return not (
             raw_brick[1][0] < brick.start[0]
             or raw_brick[0][0] > brick.end[0]
             or raw_brick[1][1] < brick.start[1]
             or raw_brick[0][1] > brick.end[1]
-        ):
-            return False
-
-        return True
+        )
 
     def print_answers(self) -> None:
         """Print both answers"""

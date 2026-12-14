@@ -46,7 +46,7 @@ class Solution:
         self.reverse_mapping: dict[str, list[str]] = {}
 
         for bag, content_mapping in self.mapping.items():
-            for content_bag in content_mapping.keys():
+            for content_bag in content_mapping:
                 if content_bag not in self.reverse_mapping:
                     self.reverse_mapping[content_bag] = []
 

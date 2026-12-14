@@ -19,8 +19,7 @@ class Solution:
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
             while line := file.readline():
                 if line == "\n":
-                    if sub_total > answer:
-                        answer = sub_total
+                    answer = max(answer, sub_total)
                     sub_total = 0
                 else:
                     sub_total += int(line)

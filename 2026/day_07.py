@@ -18,10 +18,7 @@ import re
 from pathlib import Path
 from typing import TypedDict, cast
 
-# pyrefly: ignore[missing-import]
 import z3
-
-# pyrefly: ignore[missing-import]
 from z3.z3 import BoolRef, ModelRef
 
 DATA_PATH: Path = Path(__file__).parent / "data"
@@ -130,8 +127,8 @@ class Solution:
         if solver.check() == z3.sat:
             model: ModelRef = solver.model()
         else:
-            # The sheet mixes several unrelated documents, so conflicting lines are likely.
-            # Keep the largest consistent subset and read X from that model.
+            # The sheet mixes several unrelated documents, so conflicting lines
+            # are likely. Keep the largest consistent subset and read X from that model.
             optimizer = z3.Optimize()
             keep: list[BoolRef] = [
                 z3.Bool(f"keep_{index}") for index in range(len(constraints))

@@ -21,7 +21,7 @@ class Solution:
             for line in file:
                 self.disk_map = line.strip()
 
-    def part1(self) -> int:  # noqa: C901
+    def part1(self) -> int:
         """part1"""
 
         # 1. decompress the dense disk map to a list
@@ -76,7 +76,7 @@ class Solution:
 
         return checksum
 
-    def part2(self) -> int:  # noqa: C901
+    def part2(self) -> int:
         """part2"""
 
         # 1. decompress the dense disk map to a list
@@ -120,7 +120,7 @@ class Solution:
 
                 self.disk_part_2[
                     free_space_start_idx : free_space_start_idx + file_block_length
-                ] = [int(file_id)] * file_block_length
+                ] = [file_id] * file_block_length
 
                 self.disk_part_2[
                     file_block_start_idx : file_block_start_idx + file_block_length

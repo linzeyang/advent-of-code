@@ -61,7 +61,7 @@ class Solution:
 
         return num_of_valid
 
-    def _validate_passport(self, passport: dict[str, str]) -> bool:  # noqa: C901
+    def _validate_passport(self, passport: dict[str, str]) -> bool:
         """validate passsport for part 2"""
 
         byr = passport["byr"]
@@ -107,10 +107,7 @@ class Solution:
 
         pid = passport["pid"]
 
-        if len(pid) != 9 or not all(digit.isdigit() for digit in pid):
-            return False
-
-        return True
+        return not (len(pid) != 9 or not all(digit.isdigit() for digit in pid))
 
 
 def main() -> None:

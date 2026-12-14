@@ -21,7 +21,7 @@ class Solution:
             for line in file:
                 self.instructions.append(line.strip())
 
-    def part1(self) -> int:  # noqa: C901
+    def part1(self) -> int:
         """part1"""
 
         pos_x = pos_y = direction = 0
@@ -56,7 +56,7 @@ class Solution:
 
         return abs(pos_x) + abs(pos_y)
 
-    def part2(self) -> int:  # noqa: C901
+    def part2(self) -> int:
         """part2"""
 
         pos_x = pos_y = 0

@@ -92,7 +92,7 @@ class Solution:
 
         return len(antinodes)
 
-    def _calculate_antinodes_2(  # noqa: C901
+    def _calculate_antinodes_2(
         self, locations: list[tuple[int, int]]
     ) -> set[tuple[int, int]]:
         """calculate antinodes for part 2"""

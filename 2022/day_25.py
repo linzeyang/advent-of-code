@@ -17,9 +17,9 @@ def snafu_to_decimal(snafu: str) -> int:
     Returns:
         int: equivalent decimal number
     """
-    out = base = 0
+    out = 0
 
-    for char in reversed(snafu):
+    for idx, char in enumerate(reversed(snafu)):
         if char == "-":
             digit = -1
         elif char == "=":
@@ -27,8 +27,8 @@ def snafu_to_decimal(snafu: str) -> int:
         else:
             digit = int(char)
 
-        out += digit * 5**base
-        base += 1
+        out += digit * 5**idx
+        idx += 1
 
     return out
 

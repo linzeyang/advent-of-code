@@ -4,8 +4,7 @@ https://adventofcode.com/2022/day/7
 """
 
 from pathlib import Path
-
-from typing_extensions import Self
+from typing import Self
 
 
 class FileSystemNode:

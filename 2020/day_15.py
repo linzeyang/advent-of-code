@@ -30,9 +30,7 @@ class Solution:
         round_number = len(self.staring_numbers) + 1
 
         while round_number <= 2020:
-            if last in memory and len(memory[last]) == 1:
-                last = 0
-            elif last not in memory:
+            if last in memory and len(memory[last]) == 1 or last not in memory:
                 last = 0
             else:
                 last = memory[last][-1] - memory[last][-2]
@@ -58,9 +56,7 @@ class Solution:
         round_number = len(self.staring_numbers) + 1
 
         while round_number <= 30_000_000:
-            if last in memory and len(memory[last]) == 1:
-                last = 0
-            elif last not in memory:
+            if last in memory and len(memory[last]) == 1 or last not in memory:
                 last = 0
             else:
                 last = memory[last][-1] - memory[last][-2]

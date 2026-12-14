@@ -83,9 +83,7 @@ class Solution:
                 slow = fast = 0
 
                 while fast < num_rows and slow < num_rows:
-                    if platform[slow][idx] == "O":
-                        slow += 1
-                    elif platform[slow][idx] == "#":
+                    if platform[slow][idx] == "O" or platform[slow][idx] == "#":
                         slow += 1
                     else:
                         if fast <= slow:
@@ -104,9 +102,7 @@ class Solution:
                 slow = fast = 0
 
                 while fast < num_columns and slow < num_columns:
-                    if platform[idx][slow] == "O":
-                        slow += 1
-                    elif platform[idx][slow] == "#":
+                    if platform[idx][slow] == "O" or platform[idx][slow] == "#":
                         slow += 1
                     else:
                         if fast <= slow:
@@ -125,9 +121,7 @@ class Solution:
                 slow = fast = num_rows - 1
 
                 while fast >= 0 and slow >= 0:
-                    if platform[slow][idx] == "O":
-                        slow -= 1
-                    elif platform[slow][idx] == "#":
+                    if platform[slow][idx] == "O" or platform[slow][idx] == "#":
                         slow -= 1
                     else:
                         if fast >= slow:
@@ -146,9 +140,7 @@ class Solution:
                 slow = fast = num_columns - 1
 
                 while fast >= 0 and slow >= 0:
-                    if platform[idx][slow] == "O":
-                        slow -= 1
-                    elif platform[idx][slow] == "#":
+                    if platform[idx][slow] == "O" or platform[idx][slow] == "#":
                         slow -= 1
                     else:
                         if fast >= slow:

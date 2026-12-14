@@ -61,7 +61,7 @@ class Solution:
 
         return out
 
-    def part2(self) -> int:  # noqa: C901
+    def part2(self) -> int:
         """part2"""
 
         fields: list[str] = []

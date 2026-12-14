@@ -43,9 +43,12 @@ class Solution:
                 for jdx, kind in enumerate(line):
                     _, num_occupied = self._check_adjacents(mapp=map1, idx=idx, jdx=jdx)
 
-                    if kind == "L" and num_occupied == 0:
-                        to_flip.append((idx, jdx))
-                    elif kind == "#" and num_occupied >= 4:
+                    if (
+                        kind == "L"
+                        and num_occupied == 0
+                        or kind == "#"
+                        and num_occupied >= 4
+                    ):
                         to_flip.append((idx, jdx))
 
             if not to_flip:
@@ -104,9 +107,12 @@ class Solution:
                         mapp=map2, idx=idx, jdx=jdx
                     )
 
-                    if kind == "L" and num_occupied == 0:
-                        to_flip.append((idx, jdx))
-                    elif kind == "#" and num_occupied >= 5:
+                    if (
+                        kind == "L"
+                        and num_occupied == 0
+                        or kind == "#"
+                        and num_occupied >= 5
+                    ):
                         to_flip.append((idx, jdx))
 
             if not to_flip:

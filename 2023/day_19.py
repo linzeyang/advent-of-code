@@ -47,7 +47,6 @@ class Solution:
             if ":" in seg:
                 instructs.append(tuple(seg.split(":")))
             else:
-                # pyrefly: ignore[bad-argument-type]
                 instructs.append(seg)
 
         return name, instructs
@@ -70,7 +69,6 @@ class Solution:
             if rule == "R":
                 return 0
 
-    # pyrefly: ignore[bad-return]
     def _process_part_rule(self, part_dict: dict[str, int], rule: list) -> str:
         for rul in rule:
             if isinstance(rul, str):
@@ -107,7 +105,6 @@ class Solution:
 
         return answer
 
-    # pyrefly: ignore[bad-return]
     def _calculate(self, pres: list, rule, rules: dict) -> int:
         if rule == "R":
             return 0

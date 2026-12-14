@@ -107,13 +107,13 @@ class Solution:
                     direct = "U"
 
                 if direct == "R":
-                    dest = (current[0] + int(steps), current[1])
+                    dest = (current[0] + steps, current[1])
                 elif direct == "L":
-                    dest = (current[0] - int(steps), current[1])
+                    dest = (current[0] - steps, current[1])
                 elif direct == "U":
-                    dest = (current[0], current[1] + int(steps))
+                    dest = (current[0], current[1] + steps)
                 else:
-                    dest = (current[0], current[1] - int(steps))
+                    dest = (current[0], current[1] - steps)
 
                 edges.append((current, dest))
 

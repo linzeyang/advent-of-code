@@ -55,10 +55,7 @@ class Solution:
 
                     continue
 
-                # pyrefly: ignore[missing-attribute]
-                current.append(
-                    tuple(int(part) for part in line.split())  # ty: ignore[invalid-argument-type]
-                )
+                current.append(tuple(int(part) for part in line.split()))
 
         soils = [self._find_dest(number, seed_to_soil) for number in seeds]
         fertilizers = [self._find_dest(number, soil_to_fertilizer) for number in soils]
@@ -129,10 +126,7 @@ class Solution:
 
                     continue
 
-                # pyrefly: ignore[missing-attribute]
-                current.append(
-                    tuple(int(part) for part in line.split())  # ty: ignore[invalid-argument-type]
-                )
+                current.append(tuple(int(part) for part in line.split()))
 
         seed_ranges = [(seeds[idx], seeds[idx + 1]) for idx in range(0, len(seeds), 2)]
 

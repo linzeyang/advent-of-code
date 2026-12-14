@@ -5,7 +5,7 @@ https://adventofcode.com/2023/day/1
 
 from pathlib import Path
 
-MAPPING = {
+MAPPING: dict[str, int] = {
     "one": 1,
     "two": 2,
     "three": 3,
@@ -66,15 +66,15 @@ class Solution:
                         continue
 
                     if line[idx : idx + 3] in {"one", "two", "six"}:
-                        first_digit = int(MAPPING[line[idx : idx + 3]])
+                        first_digit = MAPPING[line[idx : idx + 3]]
                         break
 
                     if line[idx : idx + 4] in {"four", "five", "nine"}:
-                        first_digit = int(MAPPING[line[idx : idx + 4]])
+                        first_digit = MAPPING[line[idx : idx + 4]]
                         break
 
                     if line[idx : idx + 5] in {"three", "seven", "eight"}:
-                        first_digit = int(MAPPING[line[idx : idx + 5]])
+                        first_digit = MAPPING[line[idx : idx + 5]]
                         break
 
                     idx += 1
@@ -91,15 +91,15 @@ class Solution:
                         continue
 
                     if line[idx - 2 : idx + 1] in {"one", "two", "six"}:
-                        last_digit = int(MAPPING[line[idx - 2 : idx + 1]])
+                        last_digit = MAPPING[line[idx - 2 : idx + 1]]
                         break
 
                     if line[idx - 3 : idx + 1] in {"four", "five", "nine"}:
-                        last_digit = int(MAPPING[line[idx - 3 : idx + 1]])
+                        last_digit = MAPPING[line[idx - 3 : idx + 1]]
                         break
 
                     if line[idx - 4 : idx + 1] in {"three", "seven", "eight"}:
-                        last_digit = int(MAPPING[line[idx - 4 : idx + 1]])
+                        last_digit = MAPPING[line[idx - 4 : idx + 1]]
                         break
 
                     idx -= 1

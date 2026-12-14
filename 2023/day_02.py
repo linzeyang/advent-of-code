@@ -63,8 +63,7 @@ class Solution:
                     for count_color in draw.split(", "):
                         count, color = count_color.split(" ")
 
-                        if mapping[color] < int(count):
-                            mapping[color] = int(count)
+                        mapping[color] = max(mapping[color], int(count))
 
                 answer += mapping["red"] * mapping["green"] * mapping["blue"]
 
