@@ -27,15 +27,7 @@ max-line-length = "88"
 python-version = "3.12"
 
 [tool.pyrefly.errors]
-bad-argument-type = "ignore"
-bad-assignment = "ignore"
-bad-return = "ignore"
-missing-attribute = "ignore"
 missing-import = "ignore"
-not-iterable = "ignore"
-unbound-name = "ignore"
-unknown-name = "ignore"
-unsupported-operation = "ignore"
 
 [tool.ruff]
 src = ["."]
@@ -48,19 +40,14 @@ docstring-code-format = true
 docstring-code-line-length = 80
 
 [tool.ruff.lint]
-extend-select = ["C", "E", "Q", "S"]
-ignore = ["C901", "PLW0602"]
+extend-select = ["C", "E", "Q", "S", "W"]
+ignore = ["C901"]
 
 [tool.ty.environment]
 root = ["."]
 
 [tool.ty.rules]
 import-not-found = "ignore"
-invalid-argument-type = "ignore"
-invalid-assignment = "ignore"
-invalid-implicit-return = "ignore"
-missing-union-attribute = "ignore"
-unresolved-global = "ignore"
 
 [tool.ty.terminal]
 output-format = "full"

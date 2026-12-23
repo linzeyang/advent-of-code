@@ -24,7 +24,7 @@ class Solution:
         temperature_to_humidity: list[tuple[int, int, int]] = []
         humidity_to_location: list[tuple[int, int, int]] = []
 
-        current = None
+        current: list[tuple[int, int, int]] | None = None
 
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
             while line := file.readline():
@@ -55,7 +55,11 @@ class Solution:
 
                     continue
 
-                current.append(tuple(int(part) for part in line.split()))
+                if current is None:
+                    continue
+
+                dest_start, source_start, rang = (int(part) for part in line.split())
+                current.append((dest_start, source_start, rang))
 
         soils = [self._find_dest(number, seed_to_soil) for number in seeds]
         fertilizers = [self._find_dest(number, soil_to_fertilizer) for number in soils]
@@ -95,7 +99,7 @@ class Solution:
         temperature_to_humidity: list[tuple[int, int, int]] = []
         humidity_to_location: list[tuple[int, int, int]] = []
 
-        current = None
+        current: list[tuple[int, int, int]] | None = None
 
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
             while line := file.readline():
@@ -126,7 +130,11 @@ class Solution:
 
                     continue
 
-                current.append(tuple(int(part) for part in line.split()))
+                if current is None:
+                    continue
+
+                dest_start, source_start, rang = (int(part) for part in line.split())
+                current.append((dest_start, source_start, rang))
 
         seed_ranges = [(seeds[idx], seeds[idx + 1]) for idx in range(0, len(seeds), 2)]
 

@@ -21,7 +21,7 @@ class Solution:
         with DATA_PATH.joinpath("07.txt").open("r", encoding="utf-8") as file:
             lines: list[str] = [line.strip() for line in file]
 
-            self.data: tuple[int] = tuple(int(x) for x in lines[0].split(","))
+            self.data: tuple[int, ...] = tuple(int(x) for x in lines[0].split(","))
 
     def part1(self) -> int:
         """

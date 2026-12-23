@@ -51,6 +51,7 @@ class Solution:
 
         alt_instructions = self.instructions[:]
         alt_idx = 0
+        accu: int = 0
         last_alt_idx = -1
         last_alt_instruction = ("", "")
 

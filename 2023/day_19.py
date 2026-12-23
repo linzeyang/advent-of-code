@@ -9,7 +9,7 @@ from pathlib import Path
 class Solution:
     """solution"""
 
-    INPUT_FILE_PATH: Path = Path(__file__).parent / "data" / "19.sample.txt"
+    INPUT_FILE_PATH: Path = Path(__file__).parent / "data" / "19.txt"
 
     def part_one(self) -> int:
         """part one answer"""
@@ -41,7 +41,7 @@ class Solution:
     def _process_rule(self, raw_rule: str) -> tuple[str, list]:
         name, other = raw_rule.split("{")
 
-        instructs = []
+        instructs: list[tuple[str, ...] | str] = []
 
         for seg in other[:-1].split(","):
             if ":" in seg:
@@ -85,6 +85,8 @@ class Solution:
                 if part_dict[label] > int(target):
                     return rul[1]
 
+        raise ValueError(f"no matching rule in {rule!r}")
+
     def part_two(self) -> int:
         """part two answer"""
 
@@ -117,6 +119,8 @@ class Solution:
 
         if rule[1] == "A":
             return self._calc_conditions(pres + [rule[0]])
+
+        raise NotImplementedError(f"part two does not handle rule {rule!r} yet")
 
     def _opposite(self, pre: str) -> str: ...  # TODO  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
 

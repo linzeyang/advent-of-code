@@ -7,13 +7,18 @@ from pathlib import Path
 
 
 class BaseKnot:
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent: "BaseKnot | None" = None) -> None:
         self.x = 0
         self.y = 0
-        self.parent = parent
+        self.parent: BaseKnot | None = parent
 
     def distance(self) -> int:
-        return max(abs(self.x - self.parent.x), abs(self.y - self.parent.y))
+        parent: BaseKnot | None = self.parent
+
+        if parent is None:
+            raise ValueError("knot has no parent")
+
+        return max(abs(self.x - parent.x), abs(self.y - parent.y))
 
     def move(self, direct: str) -> None:
         if direct == "R":
@@ -32,31 +37,36 @@ class BaseKnot:
         self.y += direction
 
     def adjust(self) -> None:
+        parent: BaseKnot | None = self.parent
+
+        if parent is None:
+            raise ValueError("knot has no parent")
+
         if self.distance() < 2:
             return
 
-        if abs(self.x - self.parent.x) > 1 and abs(self.y - self.parent.y) > 1:
-            if self.parent.x - self.x > 1:
-                self.x = self.parent.x - 1
-            elif self.x - self.parent.x > 1:
-                self.x = self.parent.x + 1
-            if self.parent.y - self.y > 1:
-                self.y = self.parent.y - 1
-            elif self.y - self.parent.y > 1:
-                self.y = self.parent.y + 1
+        if abs(self.x - parent.x) > 1 and abs(self.y - parent.y) > 1:
+            if parent.x - self.x > 1:
+                self.x = parent.x - 1
+            elif self.x - parent.x > 1:
+                self.x = parent.x + 1
+            if parent.y - self.y > 1:
+                self.y = parent.y - 1
+            elif self.y - parent.y > 1:
+                self.y = parent.y + 1
         else:
-            if self.parent.x - self.x > 1:
-                self.y = self.parent.y
-                self.x = self.parent.x - 1
-            elif self.x - self.parent.x > 1:
-                self.y = self.parent.y
-                self.x = self.parent.x + 1
-            elif self.parent.y - self.y > 1:
-                self.x = self.parent.x
-                self.y = self.parent.y - 1
-            elif self.y - self.parent.y > 1:
-                self.x = self.parent.x
-                self.y = self.parent.y + 1
+            if parent.x - self.x > 1:
+                self.y = parent.y
+                self.x = parent.x - 1
+            elif self.x - parent.x > 1:
+                self.y = parent.y
+                self.x = parent.x + 1
+            elif parent.y - self.y > 1:
+                self.x = parent.x
+                self.y = parent.y - 1
+            elif self.y - parent.y > 1:
+                self.x = parent.x
+                self.y = parent.y + 1
 
     @property
     def position(self) -> tuple[int, int]:
@@ -92,7 +102,7 @@ class Solution:
 
         self.head = BaseKnot()
 
-        prev = self.head
+        prev: BaseKnot = self.head
 
         self.knots: list[BaseKnot] = []
 

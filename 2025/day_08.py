@@ -150,6 +150,8 @@ class Solution:
             if num_real_circuits == 1:
                 return self.points[idx][0] * self.points[jdx][0]
 
+        raise RuntimeError("all edges processed before a single circuit was formed")
+
 
 def main() -> None:
     """main"""

@@ -14,7 +14,7 @@ class Solution:
     def part_one(self) -> int:
         """part one answer"""
 
-        mapping: dict[str, tuple[str, str]] = {}
+        mapping: dict[str, tuple[str, ...]] = {}
 
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
             instructions = file.readline().strip()
@@ -48,7 +48,7 @@ class Solution:
     def part_two(self) -> int:
         """part two answer"""
 
-        mapping: dict[str, tuple[str, str]] = {}
+        mapping: dict[str, tuple[str, ...]] = {}
 
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
             instructions = file.readline().strip()

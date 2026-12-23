@@ -26,6 +26,7 @@ class Solution:
         """part1"""
 
         candidates = deque(self.numbers[:25])
+        target: int = 0
 
         for idx in range(25, len(self.numbers)):
             target = self.numbers[idx]

@@ -57,6 +57,7 @@ class Solution:
 
         factor = 1
         base = 593 * 41 * 23 * 13
+        num = base
 
         while factor:
             num = base * factor

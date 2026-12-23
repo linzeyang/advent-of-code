@@ -73,7 +73,6 @@ def traverse(node) -> None:
         global part1_answer
         part1_answer += size
 
-    global sizes
     sizes.append(size)
 
     for child in node.children:
@@ -90,7 +89,7 @@ class Solution:
         """part one answer"""
 
         root = FileSystemNode(typp="dir", name="/", size=0)
-        current = None
+        current: FileSystemNode = root
         mode = None
 
         with self.INPUT_FILE_PATH.open(mode="r", encoding="utf-8") as file:
@@ -108,7 +107,10 @@ class Solution:
                     path = line.split()[-1]
 
                     if path == "..":
-                        current = current.get_parent()
+                        parent: FileSystemNode | None = current.get_parent()
+
+                        if parent is not None:
+                            current = parent
                     else:
                         current = current.get_child(path)
                     continue
@@ -118,14 +120,10 @@ class Solution:
 
         traverse(root)
 
-        global part1_answer
-
         return part1_answer
 
     def part_two(self) -> int:
         """part two answer"""
-
-        global sizes
 
         return min(sorted(size for size in sizes if size >= max(sizes) - 40000000))
 

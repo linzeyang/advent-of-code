@@ -51,6 +51,8 @@ class Solution:
                 operand_combo = self.registers[1]
             elif operand == "6":
                 operand_combo = self.registers[2]
+            else:
+                raise ValueError(f"invalid combo operand: {operand}")
 
             match instruct:
                 case "0":

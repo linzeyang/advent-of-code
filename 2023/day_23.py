@@ -6,6 +6,8 @@ https://adventofcode.com/2023/day/23
 from copy import copy
 from pathlib import Path
 
+mapping: dict[tuple[tuple[int, int], tuple[int, int]], int] = {}
+
 
 class Solution:
     """solution"""
@@ -126,8 +128,6 @@ class Solution:
 
             outs = temps_outs
             steps += 1
-
-        global mapping
 
         results: list[int] = []
 

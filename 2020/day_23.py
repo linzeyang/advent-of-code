@@ -18,7 +18,7 @@ class Solution:
         with DATA_PATH.joinpath("23.txt").open("r", encoding="utf-8") as file:
             self.raw_input: str = file.readline().strip()
 
-        self.initial_state: tuple[int] = tuple(int(c) for c in self.raw_input)
+        self.initial_state: tuple[int, ...] = tuple(int(c) for c in self.raw_input)
 
     def part1(self) -> str:
         """part1
